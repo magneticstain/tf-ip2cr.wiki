@@ -4,6 +4,13 @@ This guide will help outline all of the basics that you need to start generating
 # Basic Usage
 See [the Usage section of the README](https://github.com/magneticstain/tf-ip2cr#usage) for instructions on how to configure tf-ip2cr and start generating resources.
 
+# Re-configuring TF Backend
+Sometimes (usually when you switch target AWS accounts) Terraform requires you to reconfigure the backend in order to plan and apply changes. Here is the command to do that for tf-ip2cr, for easy reference:
+
+```bash
+terraform init -backend-config=./backend.tfvars -reconfigure
+```
+
 # Handy Commands
 
 ## Requirements/Notes
