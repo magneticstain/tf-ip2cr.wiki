@@ -61,3 +61,17 @@ aws ec2 describe-instances | jq -r '.Reservations[].Instances[].PublicIpAddress'
 ```bash
 aws ec2 describe-instances | jq -r '.Reservations[].Instances[].NetworkInterfaces[].Ipv6Addresses[].Ipv6Address'
 ```
+
+### Resource IDs
+
+#### List All VPCs
+
+```bash
+aws ec2 describe-vpcs | jq -r '.Vpcs[].VpcId' | sort
+```
+
+#### List All Subnets In VPC
+
+```bash
+aws ec2 describe-subnets | jq -r '.Subnets[] | "\(.AvailabilityZone) - \(.SubnetId)"' | sort
+```
